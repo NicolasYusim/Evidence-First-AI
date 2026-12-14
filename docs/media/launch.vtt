@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+[Instrumental music]
+Two patches passed tests for zero and three items.
+
+2
+00:00:04.000 --> 00:00:08.000
+What happens with a quantity of negative one?
+
+3
+00:00:08.000 --> 00:00:12.000
+A raises the expected error. B returns minus two.
+
+4
+00:00:12.000 --> 00:00:16.000
+A different model can get the same four labels right. Its saved evaluation is stale.
+
+5
+00:00:16.000 --> 00:00:20.000
+Try both experiments in Evidence-First AI.

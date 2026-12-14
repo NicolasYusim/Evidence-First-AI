@@ -1,0 +1,29 @@
+Evidence-First AI  /  Press kit
+
+https://nicolasyusim.github.io/Evidence-First-AI/
+https://github.com/NicolasYusim/Evidence-First-AI
+
+Short description
+Evidence-First AI brings together Better Codebase for reviewing patches, T.R.U.S.T. for checking saved evaluations and Justification Contract, a research prototype about deployment permits.
+
+Suggested post
+Two patches passed the same tests. One returned a negative price. See what happens when you try −1, then check which version of a model produced a passing evaluation.
+https://nicolasyusim.github.io/Evidence-First-AI/#patch
+
+Image description
+Two glass plates show the conditions < 1 and == 0. For an input of −1, patch A raises the expected error and patch B returns −2.
+
+Notes for editors
+The checkout and classifier examples illustrate small, synthetic cases. The site computes the illustrative outputs locally. The test counts are recorded. The permit example follows a published research run. The three projects are independent. Do not infer a general success rate or production readiness from a demo.
+
+Files
+Launch 20s and vertical 15s include an original instrumental score. Walkthrough 20s and loop 5s are silent. Use matching VTT or SRT files for captions. Slides 1 through 5 form a sequence. The mark appears on the covers. Font notices are separate in fonts/.
+Space Grotesk and IBM Plex Mono are distributed under the SIL Open Font License. Their authors are credited in the font notices.
+
+Sources
+Compare both synthetic patches and follow the links to recorded runs
+https://nicolasyusim.github.io/Evidence-First-AI/#patch
+Double the weights and inspect the classifier cases
+https://nicolasyusim.github.io/Evidence-First-AI/#model
+Trace the permit and read the separate pilot report
+https://nicolasyusim.github.io/Evidence-First-AI/#research

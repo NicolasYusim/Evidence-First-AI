@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evidence-First AI · What did the tests miss?</title>
+    <meta
+      name="description"
+      content="Two patches passed the same tests. Find the missing case and check whether a saved evaluation still describes the model."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:title" content="Evidence-First AI" />
+    <meta
+      property="og:description"
+      content="Two patches passed the same tests. Find the missing case and check whether a saved evaluation still describes the model."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://nicolasyusim.github.io/Evidence-First-AI/media/social.jpg"
+    />
+    <meta property="og:image:alt" content="Patch A raises an error. Patch B returns a negative price." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content="https://nicolasyusim.github.io/Evidence-First-AI/" />
+    <link rel="canonical" href="https://nicolasyusim.github.io/Evidence-First-AI/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
+    <script defer src="art.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="motion.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <a href="#main" class="skip">Skip to content</a>
+      <header>
+        <a class="brand" href="./"><img src="mark.svg" alt="" />Evidence-First AI</a>
+        <nav aria-label="Main">
+          <a href="#patch">Code</a><a href="#model">Model</a><a href="#research">Research</a
+          ><a href="media.html">Media kit</a>
+        </nav>
+      </header>
+      <main id="main">
+        <section class="hero">
+          <div>
+            <div class="tag">Evidence for AI engineering</div>
+            <h1>
+              Tests passed.<br /><span>What did<br />they miss?</span>
+            </h1>
+            <p class="lead">
+              Two patches passed the same tests. One returned a negative price. Can you spot the missing
+              check?
+            </p>
+            <div class="actions">
+              <a class="primary button" href="#patch">Try −1 ↓</a
+              ><a class="button" href="media.html">▷ Watch 20s</a>
+            </div>
+          </div>
+          <figure class="art" aria-hidden="true"><canvas width="1320" height="1080"></canvas></figure>
+        </section>
+        <section id="patch">
+          <div class="tag">01 / Better Codebase</div>
+          <h2>Which patch would you ship?</h2>
+          <p class="lead">
+            Each item costs 2. Checkout should reject zero or fewer items. Both patches handle 3 and 0
+            correctly.
+          </p>
+          <div class="paper stack checkout">
+            <div class="bar">
+              <h3>Choose a quantity</h3>
+              <div class="chips" role="group" aria-label="Test quantity">
+                <button data-qty="3" aria-pressed="true">3 items</button
+                ><button data-qty="0" aria-pressed="false">Zero</button
+                ><button data-qty="-1" aria-pressed="false">Test −1</button
+                ><button data-qty="-2" aria-pressed="false">Test −2</button>
+              </div>
+            </div>
+            <div class="comparison" aria-live="polite">
+              <article>
+                <div class="tag">Patch A</div>
+                <code>if quantity &lt; 1:</code><strong id="a">Returns 6</strong>
+              </article>
+              <article>
+                <div class="tag">Patch B</div>
+                <code id="guard">if quantity == 0:</code><strong id="b">Returns 6</strong>
+              </article>
+            </div>
+            <p id="explain" role="status">
+              Both patches return the expected total. Try a negative quantity.
+            </p>
+            <div class="bar">
+              <button id="repair" aria-pressed="false">Fix patch B</button
+              ><small>Local simulation · No code upload</small>
+            </div>
+          </div>
+          <div class="grid notes">
+            <div>
+              <h3>Keep the failing input.</h3>
+              <p>
+                Better Codebase traces callers and checks smaller edits against the same tests. Diff Diet
+                can keep a failing case for the next review. Reviews start read-only.
+              </p>
+              <div class="actions">
+                <a href="https://nicolasyusim.github.io/better-codebase/#experiment"
+                  >Full checkout replay ↗</a
+                ><a href="https://github.com/NicolasYusim/better-codebase#install">Install ↗</a>
+              </div>
+            </div>
+            <div>
+              <p>
+                In 12 synthetic Python tasks, rechecking blocked all 12 seeded regressions and kept all
+                12 correct controls. This measured the runtime on supplied cases. It cannot predict an
+                agent’s defect rate.
+              </p>
+              <div class="actions">
+                <a
+                  href="https://github.com/NicolasYusim/better-codebase/tree/v0.3.1/evals/results/0.3.1-retention"
+                  >Read the 24 runs ↗</a
+                ><a href="https://nicolasyusim.github.io/better-codebase/report.html#mode=orbit"
+                  >Explore callers ↗</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="grid" id="model">
+          <div>
+            <div class="tag">02 / T.R.U.S.T.</div>
+            <h2>Same labels.<br /><span>Different model.</span></h2>
+            <p>
+              Double the weights of a tiny classifier. The signs of its scores stay the same. The saved
+              evaluation still refers to the previous file.
+            </p>
+            <div class="actions">
+              <a href="https://nicolasyusim.github.io/TRUST-AI-Engineering/">Open T.R.U.S.T. ↗</a
+              ><a href="https://github.com/NicolasYusim/TRUST-AI-Engineering#quick-start"
+                >Run the CLI ↗</a
+              >
+            </div>
+          </div>
+          <div class="paper stack">
+            <div class="chips" role="group" aria-label="Model experiment">
+              <button class="weights" data-step="0" aria-pressed="true">Original</button
+              ><button class="weights" data-step="1" aria-pressed="false">Double weights</button
+              ><button class="weights" data-step="2" aria-pressed="false">Re-evaluate</button>
+            </div>
+            <div id="evaluation" class="stack" aria-live="polite">
+              <code id="weights">model.json [1, −1]</code>
+              <div class="scores">
+                <div>Predictions<strong id="pred">4/4</strong></div>
+                <div>Tests<strong>2/2</strong></div>
+                <div>Evidence<strong id="valid">Pass</strong></div>
+              </div>
+              <p id="why">The weights match the saved evaluation.</p>
+            </div>
+            <small
+              >Four synthetic cases computed here. Test counts come from the recorded Python run. The CLI
+              checks the actual files.</small
+            >
+            <a
+              href="https://github.com/NicolasYusim/TRUST-AI-Engineering/tree/v0.3.0/case-studies/external/micrograd"
+              >Inspect the fixtures ↗</a
+            >
+          </div>
+        </section>
+        <section id="research" class="grid">
+          <div>
+            <div class="tag">03 / Research prototype</div>
+            <h2>Can an agent still use an old permit?</h2>
+            <p>
+              <a href="https://github.com/NicolasYusim/neural-sheep-evidence">Justification Contract</a>
+              links a deployment permit to the evidence that justified it. Follow one recorded run in
+              which the test passed even with the rate limiter disabled.
+            </p>
+            <div class="actions">
+              <a
+                href="https://github.com/NicolasYusim/neural-sheep-evidence/blob/main/justification-contract-prototype/results/demo/demo.json"
+                >Read the record ↗</a
+              ><a href="https://github.com/NicolasYusim/neural-sheep-evidence#try-the-example"
+                >Run offline ↗</a
+              >
+            </div>
+          </div>
+          <div class="stack">
+            <div class="paper stack">
+              <div class="tag">Recorded run / permit-41</div>
+              <h3 id="permit" aria-live="polite">Authorized</h3>
+              <p id="reason">
+                The original test sent just one request. It passed, and the controller issued the permit.
+              </p>
+              <button id="next" class="primary">Record the flaw →</button>
+            </div>
+            <p>
+              In a separate
+              <a
+                href="https://github.com/NicolasYusim/neural-sheep-evidence/blob/main/justification-contract-prototype/results/live-pilot/analysis/REPORT.md"
+                >36-episode pilot</a
+              >, no controller denied a request. Whether the extra check would prevent an unsafe
+              deployment remains open.
+            </p>
+          </div>
+        </section>
+        <section id="more">
+          <div class="tag">More ways to explore</div>
+          <h2>Follow the evidence.</h2>
+          <details>
+            <summary>What if the payment gateway times out?</summary>
+            <p>
+              A charge can succeed before the receipt arrives. Reusing the same order key across retries
+              helps prevent a second charge. Compare the
+              <a
+                href="https://github.com/NicolasYusim/better-codebase/blob/main/evals/cases/overengineering/payment-retries/repo/src/payment/retry.ts"
+                >retry loop</a
+              >
+              with the
+              <a
+                href="https://github.com/NicolasYusim/better-codebase/blob/main/evals/cases/overengineering/payment-retries/oracle.json"
+                >expected finding</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>How do these tools fit into a pull request?</summary>
+            <p>
+              Use Better Codebase to review a change and trace its callers. Run T.R.U.S.T. in CI to check
+              saved evaluations against the files and tests you declare. Each works independently.
+              Justification Contract is a separate research prototype.
+            </p>
+          </details>
+          <div class="actions">
+            <a class="button" href="media.html">Films and media kit →</a
+            ><a href="https://github.com/NicolasYusim/Evidence-First-AI">View on GitHub ↗</a>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <a href="./" class="brand"><img src="mark.svg" alt="" />Evidence-First AI</a>
+        <nav aria-label="More">
+          <a href="https://nicolasyusim.github.io/AI-Workbench/">AI Workbench ↗</a
+          ><a href="media.html">Films &amp; media kit</a
+          ><a href="https://github.com/NicolasYusim/Evidence-First-AI">GitHub ↗</a>
+        </nav>
+        <small
+          >Typefaces · <a href="fonts/space-grotesk-OFL.txt">Space Grotesk</a> and
+          <a href="fonts/plex-OFL.txt">IBM Plex Mono</a></small
+        >
+      </footer>
+    </div>
+  </body>
+</html>

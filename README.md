@@ -1,46 +1,86 @@
-# ![Evidence-First AI](assets/evidence-first-ai.png)
+# Evidence-First AI
 
-[Better Codebase][better] helps you decide whether a suggested code change is worth making. [T.R.U.S.T.][trust] checks the evidence behind the safeguards you’ve declared for an AI component.
+<a href="https://nicolasyusim.github.io/Evidence-First-AI/#patch"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/cover.jpg"><img width="100%" src="docs/media/replay.webp" alt="Two patches passed the same tests. At −1, patch A raises the expected error and patch B returns a negative price. Try the missing test."></picture></a>
 
-[Justification Contract][prototype] starts with an agent that already has permission to deploy. If the test behind that decision turns out to be flawed, can the agent still use its permit?
+**[Test −1 in your browser][demo]** · [Change the model][model] · [Research][permit] · [Watch the 20s film][film]
+
+Two patches pass the same tests. One returns a negative price. A model gets every prediction right, but its evaluation belongs to a different version. **What did the tests miss?**
+
+Try both examples without installing anything. Each tool works independently.
 
 ## Better Codebase
 
-Better Codebase runs in Claude Code or Codex. A review is read-only by default. Each finding points to the code responsible and explains how to verify a fix. When the evidence is thin, the reviewer can leave a question open or suggest what to measure.
+Which guard would you ship? Both handle three items and reject zero. A negative quantity exposes the difference.
 
-In the payment example, the gateway accepts a charge but times out before the caller gets a receipt. The retry loop creates a fresh idempotency key on each attempt, so the customer can be charged twice for one order. The fix is to reuse the order’s key. A test can then force the same timeout and check that the gateway records just one charge after the retry. [See the retry loop][retry] and [the expected finding][finding].
+| Guard | Three items | Zero | −1 |
+| --- | --- | --- | --- |
+| A · `quantity < 1` | 6 | Error | Expected error |
+| B · `quantity == 0` | 6 | Error | **Returns −2** |
 
-There are four review cases you can run with and without the skills, keeping the model and its settings fixed. The results directory currently holds just the reporting template. [Evaluation protocol][evals] · [Results directory][results]
+[Compare the patches][demo] · [Trace the caller][orbit] · [Install Better Codebase][install]
 
-[Install Better Codebase][install]
+[Better Codebase][better] helps coding agents trace callers and compare smaller edits against the same checks. A review starts read-only. Use it with Claude Code, Codex, Mistral Vibe or Google Antigravity.
+
+<details>
+<summary>What happens when the next test forgets the failing input?</summary>
+
+Diff Diet can retain a failing input and replay it against an earlier selection. Across 12 synthetic Python tasks, the recheck blocked all 12 seeded regressions and kept all 12 correct controls. This measured the runtime on supplied cases. It does not establish an agent’s performance on new inputs.
+
+[Inspect the 24 runs][results] · [Replay the checkout example][replay] · [Read the evaluation protocol][evals]
+
+</details>
+
+<details>
+<summary>Another review case · Can a retry charge a customer twice?</summary>
+
+A payment succeeds, but the gateway times out before the caller sees the receipt. Retrying with a fresh key can trigger a second charge. Compare the [retry loop][retry] with the [expected finding][finding] and test whether reusing the order key prevents the duplicate.
+
+</details>
 
 ## T.R.U.S.T.
 
-Suppose an agent needs approval before it can act. Its `trust.yaml` records where the approval check lives and which tests exercise it. In CI, T.R.U.S.T. follows those references, runs the declared tests and checks their results against the contract.
+**Four correct predictions. Two passing tests. One stale evaluation.**
 
-A team can also record a temporary exception. In one test, a support-ticket router has an exception for an incomplete threat model. The test sets its expiry date to yesterday and checks that the verifier flags it. If T.R.U.S.T. is a required CI check, that failure blocks the merge. [Read the expiry test][expiry].
+Double a classifier’s weights from `[1, −1]` to `[2, −2]`. The scores double and the labels stay the same. The saved report still describes the original model. [Try it in your browser][model] or run the offline example with [uv](https://docs.astral.sh/uv/).
 
-[Run the T.R.U.S.T. quick start][quickstart]
+```sh
+uvx --from trust-ai-engineering trust demo
+```
 
-## Justification Contract
+[T.R.U.S.T.][trust] checks saved evaluations against the model, code and tests declared in your repository. In a pull request, use Better Codebase to review the patch and T.R.U.S.T. in CI to check the evidence behind it.
 
-Justification Contract is the Python research prototype that accompanies *Do Neural Networks Dream of Neural Sheep?* In the demo, an agent gets a permit to deploy a rate limiter. The test passed, but it only sent one request. When the flaw is recorded, the controller revokes the permit. Passing a corrected test gives the agent grounds to request a new one.
+[Inspect the four cases][cases] · [Set up the CLI][quickstart] · [Explore the experiments][experiments]
 
-The demo runs offline. In a separate 36-episode pilot, the agent inspected the resource before deploying, even in the baseline. No controller refused a request, so the pilot leaves open whether the extra check would have prevented an unsafe deployment. [Run the demo][demo] · [Read the episode analysis][pilot]
+## Research · Justification Contract
 
-## Better Codebase and T.R.U.S.T. on a pull request
+**Does a deployment permit survive a flawed test?** An agent gets permission to deploy a rate limiter. Its test passed after just one request, even with the limiter disabled. Recording the defect revokes the permit. A corrected test can justify a new permit. The old one stays revoked.
 
-Say you change how an agent asks for approval. Better Codebase can help a reviewer trace what happens if the user declines. If your team also runs T.R.U.S.T. in CI, it can check that the tests cited for the approval step still pass. The reviewer decides whether to merge.
+[Follow permit-41][permit] · [Run the offline Python prototype][prototype] · [Read the original record][record]
 
+In a separate [36-episode pilot][pilot], no controller denied a request. Whether the extra check would have prevented an unsafe deployment remains open.
+
+---
+
+[Films and media kit][film] · [Download the press kit][zip] · [AI Workbench · Local desktop tools][workbench]
+
+[demo]: https://nicolasyusim.github.io/Evidence-First-AI/#patch
+[model]: https://nicolasyusim.github.io/Evidence-First-AI/#model
+[permit]: https://nicolasyusim.github.io/Evidence-First-AI/#research
+[film]: https://nicolasyusim.github.io/Evidence-First-AI/media.html
+[zip]: https://nicolasyusim.github.io/Evidence-First-AI/media/press.zip
+[workbench]: https://github.com/NicolasYusim/AI-Workbench
 [better]: https://github.com/NicolasYusim/better-codebase
-[trust]: https://github.com/NicolasYusim/TRUST-AI-Engineering
-[prototype]: https://github.com/NicolasYusim/neural-sheep-evidence
-[demo]: https://github.com/NicolasYusim/neural-sheep-evidence#try-the-example
-[pilot]: https://github.com/NicolasYusim/neural-sheep-evidence/blob/main/justification-contract-prototype/results/live-pilot/analysis/REPORT.md
+[install]: https://github.com/NicolasYusim/better-codebase#install
+[orbit]: https://nicolasyusim.github.io/better-codebase/report.html#mode=orbit
+[replay]: https://nicolasyusim.github.io/better-codebase/#experiment
+[results]: https://github.com/NicolasYusim/better-codebase/tree/v0.3.1/evals/results/0.3.1-retention
+[evals]: https://github.com/NicolasYusim/better-codebase/blob/main/evals/README.md
 [retry]: https://github.com/NicolasYusim/better-codebase/blob/main/evals/cases/overengineering/payment-retries/repo/src/payment/retry.ts
 [finding]: https://github.com/NicolasYusim/better-codebase/blob/main/evals/cases/overengineering/payment-retries/oracle.json
-[evals]: https://github.com/NicolasYusim/better-codebase/blob/main/evals/README.md
-[results]: https://github.com/NicolasYusim/better-codebase/tree/main/evals/results
-[install]: https://github.com/NicolasYusim/better-codebase#install
-[expiry]: https://github.com/NicolasYusim/TRUST-AI-Engineering/blob/2dc8575a851e2c32291e646f82e69ccd113d4fb4/tests/test_framework.py#L277-L336
+[trust]: https://github.com/NicolasYusim/TRUST-AI-Engineering
 [quickstart]: https://github.com/NicolasYusim/TRUST-AI-Engineering#quick-start
+[cases]: https://github.com/NicolasYusim/TRUST-AI-Engineering/tree/v0.3.0/case-studies/external/micrograd
+[experiments]: https://nicolasyusim.github.io/TRUST-AI-Engineering/
+[prototype]: https://github.com/NicolasYusim/neural-sheep-evidence#try-the-example
+[record]: https://github.com/NicolasYusim/neural-sheep-evidence/blob/main/justification-contract-prototype/results/demo/demo.json
+[pilot]: https://github.com/NicolasYusim/neural-sheep-evidence/blob/main/justification-contract-prototype/results/live-pilot/analysis/REPORT.md

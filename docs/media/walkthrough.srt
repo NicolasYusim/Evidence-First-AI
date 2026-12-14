@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:02,000
+Explore Evidence-First AI.
+
+2
+00:00:02,000 --> 00:00:05,000
+Three items cost six. Both patches agree.
+
+3
+00:00:05,000 --> 00:00:08,000
+Test negative one. Only patch A rejects the order.
+
+4
+00:00:08,000 --> 00:00:11,000
+Fix B so it rejects every quantity below one.
+
+5
+00:00:11,000 --> 00:00:14,000
+Double the model weights. The old report is stale.
+
+6
+00:00:14,000 --> 00:00:17,000
+Re-evaluate to match the new weights.
+
+7
+00:00:17,000 --> 00:00:20,000
+A flawed test leads to a revoked permit.
